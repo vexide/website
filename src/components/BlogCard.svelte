@@ -23,8 +23,8 @@
 		style = "",
 	}: Props = $props();
 
-	const authorGithub = ((author as any)?.github) ?? (author as string);
-	const authorName = ((author as any)?.name) ?? authorGithub;
+	const authorGithub = $derived(((author as any)?.github) ?? (author as string));
+	const authorName = $derived(((author as any)?.name) ?? authorGithub);
 </script>
 
 <div class="blog-card" {style}>
