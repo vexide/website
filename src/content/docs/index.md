@@ -23,7 +23,9 @@ vexide is an independent, community-maintained Rust library for programming VEX 
 
 # Why should I use this?
 
-<ins>vexide is not for everyone</ins>, and it's particularly not geared towards beginner programmers. That being said, it offers many unique benefits to users hoping to safely utilize the full potential of their robot's systems when programming.
+vexide generally offers superior reliability, faster program uploads, better testing and tooling, and easier multitasking facilities than alternatives. vexide is maintained by an experienced community of current and former competitors around the world, and it's designed to let you safely utilize the full potential of your robot's systems. It's also completely free and open source, distributed under the permissive MIT license with no proprietary code by default.
+
+That being said, vexide is not for everyone: it's particularly not geared towards beginner programmers, so you may find it harder to use if you're not familiar with Rust or just getting started with software development.
 
 ## Rust is a pretty neat language.
 
