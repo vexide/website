@@ -149,8 +149,7 @@ This is a pretty common scenario. Rather than repeatedly running code if a butto
 
 You can use the [`is_now_pressed`](https://docs.rs/vexide/0.5.1/vexide/devices/controller/struct.ButtonState.html#method.is_now_pressed) and [`is_now_released`](https://docs.rs/vexide/0.5.1/vexide/devices/controller/struct.ButtonState.html#method.is_now_released) methods for this exact purpose. These method returns `true` if the button was pressed in the last update (i.e., it was released the last time [`Controller::state`](https://docs.rs/vexide/latest/vexide/devices/controller/struct.Controller.html#method.state) was called and is now pressed) and `false` otherwise. This is quite useful for implementing actions like toggling a pneumatic piston or changing the state of a subsystem.
 
-> [!WARNING]
-> Do note that if a button was pressed and released quickly enough between two updates in our loop, the event will not be picked up by `is_now_pressed`.
+If a button was pressed and released quickly enough between two updates in our loop, the event will not be picked up by `is_now_pressed`.
 
 ```rs
 // @fold start
@@ -246,8 +245,7 @@ You can use the [`rumble`](https://docs.rs/vexide/latest/vexide/devices/controll
 -   `-` represents a long vibration
 -   and ` ` represents a pause
 
-> [!NOTE]
-> Only up to 8 characters can be passed at a time.
+Only up to 8 characters can be passed at a time.
 
 ```rs
 // @fold start

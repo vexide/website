@@ -95,8 +95,7 @@ An **abort** (also called an *exception*) is a serious, unexpected failure that 
 
 Unlike a panic which is raised intentionally by your program, an abort is triggered by the processor itself when something goes catastrophically wrong. Aborts give us less useful information about exactly *where* they occurred, making them harder to diagnose.
 
-> [!TIP]
-> Undefined behavior is extremely unpredictable and may even cause *safe code* to abort as a side-effect.
+Undefined behavior is extremely unpredictable and may even cause *safe code* to abort as a side-effect.
 
 ## Abort Types
 
@@ -110,8 +109,7 @@ There are a few types of processor exceptions that will cause an abort. Knowing 
 
 As mentioned previously, aborts are more difficult to trace back to a line of code. Unlike panics, aborts do not give us a file name or line number. Instead we are given the memory address of the instruction that caused the abort. To resolve this address to a location in our source code, we have to use a tool called a *symbolizer*.
 
-> [!TIP]
-> This page covers a command-line method of symbolizing addresses. If you use VSCode, we have an extension that nicely automates the whole process for you. Follow [this guide](https://github.com/vexide/symbolizer-for-vex-v5/wiki/Find-where-your-code-is-crashing) instead.
+This page covers a command-line method of symbolizing addresses. If you use VSCode, we have an extension that nicely automates the whole process for you. Follow [this guide](https://github.com/vexide/symbolizer-for-vex-v5/wiki/Find-where-your-code-is-crashing) instead.
 
 A symbolizer translates an instruction address into a human-readable location using debug information from your compiled code. In this tutorial, we'll use the `llvm-symbolizer` tool. If you don't have LLVM installed, go download it [here](https://releases.llvm.org/).
 

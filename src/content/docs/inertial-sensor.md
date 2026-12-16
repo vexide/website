@@ -89,8 +89,7 @@ async fn main(peripherals: Peripherals) {
 
 This method returns one of [six possible orientations](https://docs.rs/vexide/latest/vexide/devices/smart/imu/enum.InertialOrientation.html), based on how the sensor is mounted relative to the axis labels printed on its casing. For example, an orientation of `XDown` indicates that the direction labeled "X" on the top of the sensor is facing downward toward gravity.
 
-> [!TIP]
-> The axis labels on the sensor shouldn't be confused with axes we measure from after calibration, though. The Z-axis will still always point downwards, regardless of if the *physical orientation* is `XDown`.
+The axis labels on the sensor shouldn't be confused with axes we measure from after calibration, though. The Z-axis will still always point downwards, regardless of if the *physical orientation* is `XDown`.
 
 ![Inertial sensor mounting orientations](/docs/imu-orientations.png)
 
@@ -226,8 +225,7 @@ async fn main(peripherals: Peripherals) {
 }
 ```
 
-> [!NOTE]
-> Heading and rotation are tracked separately in vexide. Using `set_heading`/`reset_heading` will not have any effect on the angle returned by the `rotation` method.
+Heading and rotation are tracked separately in vexide. Using `set_heading`/`reset_heading` will not have any effect on the angle returned by the `rotation` method.
 
 ## Euler Angles
 
@@ -299,8 +297,7 @@ async fn main(peripherals: Peripherals) {
 
 In the event that the sensor disconnects, you may wish to switch to a backup source for your readings. For example, if you were using the sensor to measure heading, you could switch to a secondary sensor or swap to measuring wheel travel for a less accurate approximation.
 
-> [!TIP]
-> If you have access to a second IMU, having one available as a backup to switch to is a good idea in the event that this happens.
+If you have access to a second IMU, having one available as a backup to switch to is a good idea in the event that this happens.
 
 ## Calibration Failure
 

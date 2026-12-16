@@ -123,8 +123,7 @@ async fn main(peripherals: Peripherals) {
 }
 ```
 
-> [!TIP]
-> See the [controller docs](/docs/controller/) for further information on how to use the controller.
+See the [controller docs](/docs/controller/) for further information on how to use the controller.
 
 ## Display
 
@@ -142,8 +141,7 @@ async fn main(peripherals: Peripherals) {
 }
 ```
 
-> [!TIP]
-> See the [display docs](/docs/display/) for further information on how to use the display.
+See the [display docs](/docs/display/) for further information on how to use the display.
 
 # Ownership of Peripherals
 
@@ -464,8 +462,7 @@ async fn main(peripherals: Peripherals) {
 
 The borrow checker is angry with us because we tried to immutably borrow our motors in `Odometry` after we've already mutably borrowed them in `Drivetrain`. The compiler won't let us do this, because you are only allowed either ONE mutable reference or MANY immutable references to an owned piece of data, but not both at the same time.
 
-> [!TIP]
-> This called the [aliasing rule](https://doc.rust-lang.org/nomicon/aliasing.html), and it's one of the foundational invariants of the Rust borrow checker.
+This is called the [aliasing rule](https://doc.rust-lang.org/nomicon/aliasing.html), and it's one of the foundational invariants of the Rust borrow checker.
 
 ## Breaking the Rules with Shared Ownership
 
@@ -560,8 +557,7 @@ async fn main(peripherals: Peripherals) {
 }
 ```
 
-> [!NOTE]
-> Note that when we call `left_motors.clone()` there is still only *one* instance of each motor. What we are actually cloning is the `Rc<T>` smart pointer *referencing* the underlying motors. Every time we clone the smart pointer, another shared owner of our motors is created by incrementing the reference count.
+Note that when we call `left_motors.clone()` there is still only *one* instance of each motor. What we are actually cloning is the `Rc<T>` smart pointer *referencing* the underlying motors. Every time we clone the smart pointer, another shared owner of our motors is created by incrementing the reference count.
 
 In order to access our motors from the smart pointer, we can use the `borrow` and `borrow_mut` methods. Let's use `borrow_mut` to spin the left motors in our `Drivetrain` struct.
 
@@ -702,8 +698,7 @@ use vexide::smart::SmartPort;
 let port_32 = unsafe { SmartPort::new(32) };
 ```
 
-> [!CAUTION]
-> If you used this port to create a device, you could potentially run into unexpected behavior or bugs.
+If you used this port to create a device, you could potentially run into unexpected behavior or bugs.
 
 We are also able to do this with other peripherals such as `AdiPort`, `Display`, and `Controller`.
 

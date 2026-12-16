@@ -150,8 +150,7 @@ fn not_async() {
 }
 ```
 
-> [!WARNING]
-> This has some pretty drastic implications regarding when you should or shouldn't make a function `async`. Generally your function should only be async if you **absolutely have to `await` something**, because anyone calling your function will also have to make their function `async` as well. `async` is effectively a signal that your function will take some time waiting for something to happen. In our example, `wow` does *not* need to be async because it doesn't `await` anything else.
+This has some pretty drastic implications regarding when you should or shouldn't make a function `async`. Generally your function should only be async if you **absolutely have to `await` something**, because anyone calling your function will also have to make their function `async` as well. `async` is effectively a signal that your function will take some time waiting for something to happen. In our example, `wow` does *not* need to be async because it doesn't `await` anything else.
 
 ## Waiting with the `sleep` function
 
@@ -168,16 +167,15 @@ use std::time::Duration;
 #[vexide::main]
 async fn main(_peripherals: Peripherals) {
     println!("See you in 5 years, nerd.");
-    
+
     // @highlight
     sleep(Duration::from_secs(157784630)).await;
-    
+
     println!("Wow, you're pretty patient.");
 }
 ```
 
-> [!TIP]
-> `sleep` can be thought of as a delay, except rather than halting all execution of the CPU, we just halt the current task.
+`sleep` can be thought of as a delay, except rather than halting all execution of the CPU, we just halt the current task.
 
 ## Running *two* functions at the same time
 
@@ -395,8 +393,7 @@ fn multiply(a: f64, b: f64) -> impl Future {
 
 Above is an `async fn`, and below we have a regular function returning an `async` block (a struct implementing the `Future` trait).
 
-> [!TIP]
-> Even though the function on the right is not marked as `async`, we can still `await` it as if it was, because in both cases we are awaiting a `Future`.
+Even though the function on the right is not marked as `async`, we can still `await` it as if it was, because in both cases we are awaiting a `Future`.
 
 ## `await` points and *yielding*
 
@@ -425,8 +422,7 @@ let b_task = spawn(async {
 
 The answer is pretty straightforward — **whenever `async` code `await`s something, the runtime is free to go and run other tasks**. When we `await` things, we are telling the runtime that it's okay to go off and do other things. We're still waiting on our bread to bake, but we are free to continue our shopping list.
 
-> [!TIP]
-> In other words, whenever you `await`, you are effectively *yielding* back control of the CPU to the scheduler.
+In other words, whenever you `await`, you are effectively *yielding* back control of the CPU to the scheduler.
 
 ![await points along the execution of a and b](/docs/await-points.svg)
 
@@ -438,8 +434,7 @@ The fact that context switches occur at `await` points has some important implic
 
 ![mom! it's my turn on the CPU!](/docs/my-turn.svg)
 
-> [!TIP]
-> This is why it's called a *cooperative* scheduler. Different tasks must *cooperate* with each other, where every task gives another some CPU time to run. Otherwise, one task would be hogging all of the CPU time to itself and nothing could run!
+This is why it's called a *cooperative* scheduler. Different tasks must *cooperate* with each other, where every task gives another some CPU time to run. Otherwise, one task would be hogging all of the CPU time to itself and nothing could run!
 
 A function that runs for a long time without an `await` point is said to be **blocking**, because it *blocks* the runtime from running other tasks. This is particularly bad in vexide's case, since a function that fully blocks the runtime prevents some important OS-level background operations from occurring such as:
 
@@ -448,8 +443,7 @@ A function that runs for a long time without an `await` point is said to be **bl
 - Handling user input.
 - Updating competition state.
 
-> [!CAUTION]
-> Needless to say, it is important that you do not block the scheduler for extended periods of time.
+So, needless to say, it is important that you do not block the scheduler for extended periods of time.
 
 ## Tight Loops
 

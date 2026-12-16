@@ -14,8 +14,7 @@ From a programming standpoint, a typical competition match involves three possib
 
 The mode that your robot is placed into is determined by a *field controller*, which is a special piece of hardware that plugs into your controller during the match and communicates with the brain.
 
-> [!TIP]
-> You can test each mode using the **Timed Run** option on your controller. This will simulate a typical V5RC match cycle with a 3 second disabled period, a 15 second autonomous period, and a 1 minute 45 second driver period. Alternatively, a *VEXnet Competition Switch* (no longer sold) may be used to temporarily force the robot into a specific match mode.
+You can test each mode using the **Timed Run** option on your controller. This will simulate a typical V5RC match cycle with a 3 second disabled period, a 15 second autonomous period, and a 1 minute 45 second driver period. Alternatively, a *VEXnet Competition Switch* (no longer sold) may be used to temporarily force the robot into a specific match mode.
 
 # The `Compete` Trait
 
@@ -73,8 +72,7 @@ async fn main(_peripherals: Peripherals) {
 }
 ```
 
-> [!NOTE]
-> In this case, when the robot is disabled or running autonomously, it will do nothing during that time period since we provided no implementation of `disabled` or `autonomous`.
+In this case, when the robot is disabled or running autonomously, it will do nothing during that time period since we provided no implementation of `disabled` or `autonomous`.
 
 
 ## Robot Initialization
@@ -95,8 +93,7 @@ async fn main(_peripherals: Peripherals) {
 
 This call that we make in our `main` function is what actually starts your robot's competition lifecycle. When we call `.compete().await;` on our robot struct, we are transferring control of our code to vexide's competition state handler. This is what allows the methods in `Compete` to run.
 
-> [!NOTE]
-> If this method were not called and `.await`ed, then nothing would happen and the program would simply exit by returning from `main`.
+If this method were not called and `.await`ed, then nothing would happen and the program would simply exit by returning from `main`.
 
 This means that `.compete().await;` is our *last chance* to do work in our `main` function before we jump into our competition functions. Any initialization code that you want to *always* run at the start of your program (e.g. calibrating a sensor) should be run *before* calling `compete`.
 
@@ -225,8 +222,7 @@ async fn main(_peripherals: Peripherals) {
 
 In our `driver` function, we take `Some(3)` out of `self.some_state` and move it into our `state` variable. The first time our `driver` runs, this will cause no problems, but if `driver` ever runs a second time the program will panic. This is because `self.some_state` will be `None` the second time `driver` runs, since we already took the value out the first time.
 
-> [!TIP]
-> `driver` running twice is actually a very common occurrence. Since the default state of your robot is `driver` when not plugged into field control, running this program before connecting to field control will run `driver` once, then a second time when the match properly begins.
+`driver` running twice is actually a very common occurrence. Since the default state of your robot is `driver` when not plugged into field control, running this program before connecting to field control will run `driver` once, then a second time when the match properly begins.
 
 Here's a diagram illustrating the different methods on `Compete` that could be called in a scenario where the program is ran *before* the controller is connected to the field. Notice how `driver` runs twice in a single match?
 
@@ -309,5 +305,4 @@ println!("System: {:?}", status.system());
 This returns a [`CompetitionStatus`](https://docs.rs/vexide/latest/vexide/competition/struct.CompetitionStatus.html) bitflag structure, which contains all available information about the current match state.
 It provides convenience methods such as `.is_connected()`, `.mode()`, and `.system()` that mirror the standalone functions shown above.
 
-> [!TIP]
-> Working with `CompetitionStatus` directly can be useful for debugging or for libraries that need to monitor match transitions at a lower level. This is how vexide's `Compete` trait works under the hood.
+Working with `CompetitionStatus` directly can be useful for debugging or for libraries that need to monitor match transitions at a lower level. This is how vexide's `Compete` trait works under the hood.

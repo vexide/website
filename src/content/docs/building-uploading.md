@@ -50,8 +50,7 @@ You can override your project's default upload options, as well as configure a l
 cargo v5 upload --slot 3 --release
 ```
 
-> [!TIP]
-> For a full list of options you can provide to `cargo-v5`, try running `cargo v5 upload --help`
+For a full list of options you can provide to `cargo-v5`, try running `cargo v5 upload --help`.
 
 # Uploading Strategies
 
@@ -85,8 +84,7 @@ Patches created by differential uploads will gradually become larger as more cha
 cargo v5 upload --cold --release
 ```
 
-> [!TIP]
-> Keep in mind that differential uploads are most effective when you make small adjustments to your code. Cold uploading effectively trades a single slower upload in exchange for making future uploads fast again.
+Keep in mind that differential uploads are most effective when you make small adjustments to your code. Cold uploading effectively trades a single slower upload in exchange for making future uploads fast again.
 
 # Building Without Uploading
 
